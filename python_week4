@@ -1,0 +1,18 @@
+def modify_file(input_file, output_file):
+    try:
+        with open(input_file, "r") as file:
+            content = file.read()
+        modified_content = content.upper()
+        with open(output_file, "w") as file:
+            file.write(modified_content)
+        print(f"File '{input_file}' was read and saved as '{output_file}' successfully.")
+    except FileNotFoundError:
+        print(f"Error: File '{input_file}' not found.")
+    except PermissionError:
+        print(f"Error: You don’t have permission to read '{input_file}'.")
+    except Exception as e:
+        print(f"Unexpected error: {e}")
+
+filename = input("Enter the name of the file to read: ")
+output_filename = "modified_" + filename
+modify_file(filename, output_filename)
